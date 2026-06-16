@@ -1,0 +1,2 @@
+# Refresh-Innovate-Atlanta-Roadside-Assistance-Website
+Designed a modern, conversion-focused website refresh for JIB Roadside Assistance. The project included a redesigned homepage, reusable landing page system, and mobile-first provider pages. Focused on increasing app downloads, service requests, and provider recruitment through trust-building UI, live tracking, and streamlined conversion paths.
