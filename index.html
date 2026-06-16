@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIB Roadside Assistance — Atlanta's 45-Minute On-Demand App</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --green:#1aa345;
+  --green-dark:#137a33;
+  --green-light:#e8f7ee;
+  --red:#e8312f;
+  --dark:#1a1a1a;
+  --gray:#666;
+  --radius:14px;
+  --shadow:0 8px 30px rgba(0,0,0,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;color:var(--dark);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:inherit;font-weight:700;border-radius:50px;transition:.25s;font-size:.95rem}
+.btn-red{background:var(--red);color:#fff;padding:14px 30px;box-shadow:0 6px 18px rgba(232,49,47,.35)}
+.btn-red:hover{background:#c8211f;transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff;padding:14px 30px;box-shadow:0 6px 18px rgba(26,163,69,.35)}
+.btn-green:hover{background:var(--green-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:2px solid #fff;color:#fff;padding:12px 28px}
+.btn-outline:hover{background:#fff;color:var(--green)}
+.section{padding:80px 0}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;margin-bottom:10px}
+h2.title{font-size:2.3rem;font-weight:900;line-height:1.15;margin-bottom:14px}
+.center{text-align:center}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:1000;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.logo img{height:62px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-weight:600;font-size:.95rem;color:#333;position:relative;padding:4px 0}
+.nav-links a:hover{color:var(--green)}
+.nav-links a.active{color:var(--green)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:var(--green);transition:.3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.hamburger{display:none;font-size:1.6rem;cursor:pointer;color:var(--green)}
+.mobile-menu{display:none;flex-direction:column;background:#fff;padding:14px 22px;border-top:1px solid #eee}
+.mobile-menu a{padding:12px 0;font-weight:600;border-bottom:1px solid #f1f1f1}
+.mobile-menu .btn{margin-top:14px;justify-content:center}
+
+/* HERO */
+.hero{position:relative;min-height:640px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1600&q=80') center/cover;}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,80,33,.78) 0%,rgba(13,80,33,.45) 50%,rgba(0,0,0,.15) 100%)}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:50px;padding-bottom:50px}
+.hero-text h1{font-size:3.4rem;font-weight:900;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero-text h1 span{color:#ffe14d}
+.hero-text .sub{font-size:1.25rem;margin:18px 0 26px;max-width:520px;font-weight:500}
+.badge-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.mini-badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(4px);padding:8px 16px;border-radius:30px;font-weight:600;font-size:.85rem}
+.store-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.store-btn{display:flex;align-items:center;gap:10px;background:#000;color:#fff;padding:10px 18px;border-radius:12px;transition:.2s}
+.store-btn:hover{transform:translateY(-3px)}
+.store-btn i{font-size:1.8rem}
+.store-btn span{display:block;font-size:.65rem;line-height:1.1}
+.store-btn b{font-size:1.05rem}
+.hero-phone{display:flex;justify-content:center}
+.phone-mock{width:280px;background:#fff;border-radius:34px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.4);position:relative}
+.phone-screen{background:linear-gradient(160deg,var(--green),var(--green-dark));border-radius:24px;overflow:hidden;color:#fff;padding:18px 16px 24px}
+.phone-screen .ps-top{display:flex;justify-content:space-between;font-size:.7rem;opacity:.85;margin-bottom:10px}
+.track-map{height:140px;background:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=60') center/cover;border-radius:14px;position:relative;margin-bottom:14px}
+.track-map .pin{position:absolute;color:#fff;font-size:1.4rem;animation:bob 1.5s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.track-card{background:#fff;color:#222;border-radius:14px;padding:12px}
+.track-card .row{display:flex;align-items:center;gap:10px;font-size:.8rem}
+.track-card .av{width:38px;height:38px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.track-card .eta{margin-top:10px;background:var(--green-light);color:var(--green);padding:8px;border-radius:10px;text-align:center;font-weight:700;font-size:.8rem}
+
+/* TRUST */
+.trust{background:var(--green-light)}
+.trust-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:34px}
+.trust-card{background:#fff;border-radius:var(--radius);padding:26px 18px;text-align:center;box-shadow:var(--shadow);transition:.25s}
+.trust-card:hover{transform:translateY(-6px)}
+.trust-card .ic{width:58px;height:58px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 14px}
+.trust-card h4{font-size:1rem;margin-bottom:6px}
+.trust-card p{font-size:.82rem;color:var(--gray)}
+
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid #eee;border-radius:var(--radius);padding:30px 22px;transition:.25s}
+.step:hover{box-shadow:var(--shadow);border-color:var(--green)}
+.step .num{counter-increment:s;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;margin-bottom:16px}
+.step .num::after{content:counter(s)}
+.step h4{margin-bottom:8px;font-size:1.1rem}
+.step p{font-size:.88rem;color:var(--gray)}
+
+/* SERVICES */
+.services{background:#fafafa}
+.serv-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:40px}
+.serv-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.25s;cursor:pointer}
+.serv-card:hover{transform:translateY(-8px)}
+.serv-card .img{height:130px;background-size:cover;background-position:center}
+.serv-card .body{padding:16px;text-align:center}
+.serv-card .ic{width:48px;height:48px;border-radius:12px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:-40px auto 12px;position:relative;z-index:2;box-shadow:0 6px 14px rgba(26,163,69,.4)}
+.serv-card h4{font-size:1rem;margin-bottom:6px}
+.serv-card p{font-size:.78rem;color:var(--gray)}
+
+/* APP SHOWCASE */
+.showcase{background:linear-gradient(120deg,var(--green) 0%,var(--green-dark) 100%);color:#fff}
+.showcase .container{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.showcase h2{font-size:2.3rem;font-weight:900;margin-bottom:16px}
+.showcase ul{list-style:none;margin:20px 0 26px}
+.showcase ul li{display:flex;gap:12px;margin-bottom:14px;font-weight:500}
+.showcase ul li i{color:#ffe14d;margin-top:4px}
+.showcase-phones{display:flex;justify-content:center;gap:-20px;position:relative}
+.showcase-phones img{width:230px;border-radius:30px;box-shadow:0 25px 50px rgba(0,0,0,.35)}
+
+/* PROVIDER */
+.provider{position:relative;color:#fff;overflow:hidden}
+.provider-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1500&q=80') center/cover}
+.provider-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,80,33,.92),rgba(13,80,33,.6))}
+.provider .container{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.provider h2{font-size:2.2rem;font-weight:900;margin-bottom:14px}
+.provider p{max-width:520px;margin-bottom:22px;font-size:1.05rem}
+.prov-stats{display:flex;gap:30px;flex-wrap:wrap}
+.prov-stats div b{font-size:2rem;display:block;color:#ffe14d}
+.prov-stats div span{font-size:.85rem;opacity:.9}
+
+/* FAQ */
+.faq .container{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.faq-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:sticky;top:90px}
+.faq-img img{width:100%;height:100%;object-fit:cover}
+.acc-item{border:1px solid #e7e7e7;border-radius:12px;margin-bottom:12px;overflow:hidden;transition:.2s}
+.acc-item.open{border-color:var(--green);box-shadow:var(--shadow)}
+.acc-q{padding:16px 18px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.95rem}
+.acc-q i{color:var(--green);transition:.3s}
+.acc-item.open .acc-q i{transform:rotate(45deg)}
+.acc-a{max-height:0;overflow:hidden;transition:max-height .3s;padding:0 18px;color:var(--gray);font-size:.9rem}
+.acc-item.open .acc-a{max-height:200px;padding-bottom:16px}
+
+/* CONTACT */
+.contact{background:var(--green-light)}
+.contact .container{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.contact-info .ci-item{display:flex;gap:14px;margin-bottom:22px}
+.contact-info .ic{width:48px;height:48px;border-radius:12px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.contact-info h4{font-size:1rem}
+.contact-info p{font-size:.9rem;color:var(--gray)}
+.contact-form{background:#fff;padding:34px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.contact-form .fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{font-size:.82rem;font-weight:600;display:block;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1.5px solid #e3e3e3;border-radius:10px;font-family:inherit;font-size:.9rem;transition:.2s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(26,163,69,.12)}
+.field.err input,.field.err textarea{border-color:var(--red)}
+.err-msg{color:var(--red);font-size:.75rem;margin-top:4px;display:none}
+.field.err .err-msg{display:block}
+.form-success{background:var(--green-light);color:var(--green-dark);padding:14px;border-radius:10px;font-weight:600;margin-top:14px;display:none;text-align:center}
+
+/* FOLLOW */
+.follow{text-align:center;padding:50px 0}
+.follow .socials{display:flex;justify-content:center;gap:16px;margin-top:18px}
+.follow .socials a{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;transition:.25s}
+.follow .socials a:hover{transform:translateY(-5px)}
+.s-fb{background:#1877f2}.s-ig{background:#222;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}.s-yt{background:#ff0000}
+
+/* FOOTER */
+footer{background:#0e2417;color:#cfe6d6;padding:60px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:34px;padding-bottom:40px}
+footer .logo-w{filter:brightness(0) invert(1);height:64px;margin-bottom:14px}
+footer h5{color:#fff;font-size:1rem;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px}
+footer ul{list-style:none}
+footer ul li{margin-bottom:10px}
+footer ul li a{font-size:.9rem;transition:.2s}
+footer ul li a:hover{color:var(--green);padding-left:5px}
+.foot-desc{font-size:.88rem;line-height:1.7;margin-bottom:16px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:20px 0;font-size:.82rem;color:#8eae98}
+
+/* STICKY MOBILE CTA */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:999;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:10px 14px;gap:10px}
+.sticky-cta .btn{flex:1;justify-content:center;padding:13px}
+
+@media(max-width:1024px){
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .serv-grid{grid-template-columns:repeat(3,1fr)}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .nav-cta .btn{display:none}
+  .hamburger{display:block}
+  .hero .container,.showcase .container,.provider .container,.faq .container,.contact .container{grid-template-columns:1fr}
+  .hero-phone{display:none}
+  .hero-text h1{font-size:2.4rem}
+  .showcase-phones{margin-top:20px}
+  .sticky-cta{display:flex}
+  body{padding-bottom:70px}
+  .faq-img{position:static;order:2}
+}
+@media(max-width:560px){
+  .trust-grid,.serv-grid{grid-template-columns:1fr 1fr}
+  .steps-grid,.contact-form .fr{grid-template-columns:1fr}
+  h2.title{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo"><img src="https://i.postimg.cc/CxyJ1JVk/JIB-LOGO-removebg-preview.png" alt="JIB Roadside Assistance"></a>
+    <nav class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#how">How It Works</a>
+      <a href="#app">The App</a>
+      <a href="#provider">Become a Provider</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#app" class="btn btn-red"><i class="fas fa-download"></i> Get the App</a>
+      <span class="hamburger" id="hamburger"><i class="fas fa-bars"></i></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#how">How It Works</a>
+    <a href="#app">The App</a>
+    <a href="#provider">Become a Provider</a>
+    <a href="#contact">Contact</a>
+    <a href="#app" class="btn btn-red"><i class="fas fa-download"></i> Get the App</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-text">
+      <div class="badge-row">
+        <span class="mini-badge"><i class="fas fa-map-marker-alt"></i> Serving Atlanta, GA</span>
+        <span class="mini-badge"><i class="fas fa-bolt"></i> No Membership Needed</span>
+      </div>
+      <h1>Roadside Help in <span>45 Minutes</span> — Right From Your Phone.</h1>
+      <p class="sub">Atlanta's on-demand roadside assistance app. Request, track your provider live, and get back on the road. Pay only when service is complete.</p>
+      <div class="store-row">
+        <a href="#app" class="store-btn"><i class="fab fa-apple"></i><span>Download on the<br><b>App Store</b></span></a>
+        <a href="#app" class="store-btn"><i class="fab fa-google-play"></i><span>Get it on<br><b>Google Play</b></span></a>
+      </div>
+      <a href="#how" class="btn btn-outline">See How It Works</a>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-mock">
+        <div class="phone-screen">
+          <div class="ps-top"><span><i class="fas fa-signal"></i> JIB</span><span>9:41 <i class="fas fa-battery-full"></i></span></div>
+          <div class="track-map"><i class="fas fa-location-dot pin" style="top:20%;left:30%"></i><i class="fas fa-truck-pickup pin" style="bottom:18%;right:24%;color:#ffe14d"></i></div>
+          <div class="track-card">
+            <div class="row"><span class="av"><i class="fas fa-user"></i></span><div><b>William R.</b><br><small>⭐ 4.9 · Tow Specialist</small></div></div>
+            <div class="eta"><i class="fas fa-clock"></i> Arriving in 12 min · Tracking Live</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust section">
+  <div class="container center">
+    <div class="eyebrow">Why Drivers Choose JIB</div>
+    <h2 class="title">Fast. Safe. Transparent. Local.</h2>
+    <div class="trust-grid">
+      <div class="trust-card"><div class="ic"><i class="fas fa-user-shield"></i></div><h4>Verified Local Providers</h4><p>Background-checked pros from across metro Atlanta.</p></div>
+      <div class="trust-card"><div class="ic"><i class="fas fa-id-card-clip"></i></div><h4>No Membership</h4><p>No dues, no contracts — pay per service only.</p></div>
+      <div class="trust-card"><div class="ic"><i class="fas fa-location-crosshairs"></i></div><h4>Real-Time Tracking</h4><p>Watch your provider en route, live on the map.</p></div>
+      <div class="trust-card"><div class="ic"><i class="fas fa-tags"></i></div><h4>Transparent Pricing</h4><p>See your price upfront before you confirm.</p></div>
+      <div class="trust-card"><div class="ic"><i class="fas fa-shield-heart"></i></div><h4>Safety First</h4><p>Provider details shared so you're never in the dark.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">How It Works</div>
+      <h2 class="title">Help In Four Simple Steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step"><div class="num"></div><h4>Request Service</h4><p>Choose what you need and share your location in seconds.</p></div>
+      <div class="step"><div class="num"></div><h4>Get Matched</h4><p>We instantly match you with a nearby verified provider.</p></div>
+      <div class="step"><div class="num"></div><h4>Track Provider</h4><p>Follow your provider live with accurate ETA updates.</p></div>
+      <div class="step"><div class="num"></div><h4>Back on the Road</h4><p>Service completed, pay in-app, rate your experience.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Our Services</div>
+      <h2 class="title">Whatever Stops You, We've Got It Covered</h2>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=600&q=70')"></div><div class="body"><div class="ic"><i class="fas fa-truck-pickup"></i></div><h4>Towing</h4><p>Fast, reliable towing across Atlanta.</p></div></div>
+      <div class="serv-card"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=600&q=70')"></div><div class="body"><div class="ic"><i class="fas fa-car-battery"></i></div><h4>Battery Jump Start</h4><p>Dead battery? We'll get you started.</p></div></div>
+      <div class="serv-card"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=70')"></div><div class="body"><div class="ic"><i class="fas fa-circle-notch"></i></div><h4>Flat Tire Assist</h4><p>On-site tire change in minutes.</p></div></div>
+      <div class="serv-card"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=70')"></div><div class="body"><div class="ic"><i class="fas fa-key"></i></div><h4>Lockout Service</h4><p>Locked out? Quick safe entry.</p></div></div>
+      <div class="serv-card"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1605723517503-3cadb5818a0c?auto=format&fit=crop&w=600&q=70')"></div><div class="body"><div class="ic"><i class="fas fa-gas-pump"></i></div><h4>Fuel Delivery</h4><p>Out of gas? Fuel brought to you.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APP SHOWCASE -->
+<section class="showcase section" id="app">
+  <div class="container">
+    <div>
+      <div class="eyebrow" style="color:#ffe14d">The JIB App</div>
+      <h2>A Modern Mobility Platform For Roadside Help</h2>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Live GPS tracking from request to arrival</li>
+        <li><i class="fas fa-check-circle"></i> Upfront, transparent pricing — no surprises</li>
+        <li><i class="fas fa-check-circle"></i> Secure in-app payment after service completes</li>
+        <li><i class="fas fa-check-circle"></i> View provider profile, ratings & details</li>
+        <li><i class="fas fa-check-circle"></i> Rate & tip your provider directly in the app</li>
+      </ul>
+      <div class="store-row">
+        <a href="#" class="store-btn" onclick="notify('Redirecting to the App Store...');return false;"><i class="fab fa-apple"></i><span>Download on the<br><b>App Store</b></span></a>
+        <a href="#" class="store-btn" onclick="notify('Redirecting to Google Play...');return false;"><i class="fab fa-google-play"></i><span>Get it on<br><b>Google Play</b></span></a>
+      </div>
+    </div>
+    <div class="showcase-phones">
+      <img style="width: 558px; height: 300px;" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&amp;fit=crop&amp;w=400&amp;q=70" alt="App screen">
+      <!-- <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=70" alt="App screen" style="transform:rotate(-5deg)"> -->
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section style="padding:50px 0;background:#fff">
+  <div class="container center">
+    <a href="#contact" class="btn btn-red" style="font-size:1.15rem;padding:18px 44px">GET ROADSIDE ASSISTANCE NOW <i class="fas fa-car"></i></a>
+  </div>
+</section>
+
+<!-- PROVIDER -->
+<section class="provider section" id="provider">
+  <div class="provider-bg"></div>
+  <div class="container">
+    <div>
+      <div class="eyebrow" style="color:#ffe14d">For Service Providers</div>
+      <h2>Are You a Roadside Service Provider?</h2>
+      <p>Join Atlanta's growing network of tow operators, technicians, and mobile mechanics. Set your hours, get matched with nearby jobs, and grow your earnings — all through the JIB platform.</p>
+      <div class="prov-stats">
+        <div><b>$$$</b><span>Flexible Earnings</span></div>
+        <div><b>24/7</b><span>Job Availability</span></div>
+        <div><b>Local</b><span>Jobs Near You</span></div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <a href="#contact" class="btn btn-red" style="font-size:1.05rem;padding:18px 40px">Become a Provider <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section">
+  <div class="container">
+    <div>
+      <div class="eyebrow">Frequently Asked Questions</div>
+      <h2 class="title">Got Questions? We've Got Answers.</h2>
+      <div class="acc-list">
+        <div class="acc-item"><div class="acc-q">How fast can I get help? <i class="fas fa-plus"></i></div><div class="acc-a">Most JIB providers arrive within 45 minutes of your request, depending on your location and traffic in metro Atlanta.</div></div>
+        <div class="acc-item"><div class="acc-q">Do I need a membership? <i class="fas fa-plus"></i></div><div class="acc-a">No. JIB is fully on-demand — you only pay for the service you request, with no dues or contracts.</div></div>
+        <div class="acc-item"><div class="acc-q">How do I know the price before I confirm? <i class="fas fa-plus"></i></div><div class="acc-a">JIB shows transparent, upfront pricing for each service in the app before you confirm your request.</div></div>
+        <div class="acc-item"><div class="acc-q">Can I track my provider? <i class="fas fa-plus"></i></div><div class="acc-a">Yes — once matched, you'll see your provider's live location and accurate ETA on the map.</div></div>
+        <div class="acc-item"><div class="acc-q">When do I pay? <i class="fas fa-plus"></i></div><div class="acc-a">You pay securely in-app only after the service is completed. No upfront charges.</div></div>
+        <div class="acc-item"><div class="acc-q">How do I cancel a request? <i class="fas fa-plus"></i></div><div class="acc-a">You can cancel any time before your provider arrives directly within the JIB app.</div></div>
+      </div>
+    </div>
+    <div class="faq-img">
+      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=70" alt="Car dashboard">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="contact-info">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 class="title">Need Help or Want to Join?</h2>
+      <p style="color:var(--gray);margin-bottom:30px">Reach out for customer support, service requests, or provider applications. Our Atlanta team is here to help.</p>
+      <div class="ci-item"><div class="ic"><i class="fas fa-phone"></i></div><div><h4>Call Us</h4><p>(404) 555-0145 · 24/7 Dispatch</p></div></div>
+      <div class="ci-item"><div class="ic"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><p>support@jibroadsideassistance.com</p></div></div>
+      <div class="ci-item"><div class="ic"><i class="fas fa-location-dot"></i></div><div><h4>Office</h4><p>504 Fair St, Atlanta, GA 30313</p></div></div>
+      <div class="ci-item"><div class="ic"><i class="fas fa-clock"></i></div><div><h4>Availability</h4><p>On-demand service, around the clock.</p></div></div>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="fr">
+        <div class="field"><label>Full Name</label><input type="text" name="name" placeholder="Jane Smith"><div class="err-msg">Please enter your name.</div></div>
+        <div class="field"><label>Phone</label><input type="tel" name="phone" placeholder="(404) 000-0000"><div class="err-msg">Please enter your phone.</div></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@email.com"><div class="err-msg">Please enter a valid email.</div></div>
+      <div class="field"><label>I am a...</label><select name="type"><option>Customer needing service</option><option>Service Provider applicant</option><option>General inquiry</option></select></div>
+      <div class="field"><label>Message</label><textarea name="msg" rows="4" placeholder="How can we help you?"></textarea><div class="err-msg">Please enter a message.</div></div>
+      <button type="submit" class="btn btn-green" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i> Send Message</button>
+      <div class="form-success" id="formSuccess"><i class="fas fa-check-circle"></i> Thanks! We'll be in touch shortly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOLLOW -->
+<section class="follow">
+  <div class="container">
+    <h3 style="font-size:1.3rem;color:var(--green)">Follow Us</h3>
+    <div class="socials">
+      <a href="#" class="s-fb"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="s-ig"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="s-yt"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <img src="https://i.postimg.cc/CxyJ1JVk/JIB-LOGO-removebg-preview.png" class="logo-w" alt="JIB">
+        <p class="foot-desc">Atlanta's 45-minute on-demand roadside assistance app. Fast, safe, transparent, and local — technology-driven help whenever you need it.</p>
+        <a href="#app" class="btn btn-red" style="padding:12px 24px"><i class="fas fa-download"></i> Download JIB App</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#home">Company Profile</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#provider">Initiatives</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Providers</h5>
+        <ul>
+          <li><a href="#provider">Why JIB?</a></li>
+          <li><a href="#provider">Provider Benefits</a></li>
+          <li><a href="#provider">Requirements</a></li>
+          <li><a href="#provider">Apply Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Towing Atlanta</a></li>
+          <li><a href="#services">Jump Start Atlanta</a></li>
+          <li><a href="#services">Flat Tire Assistance</a></li>
+          <li><a href="#services">Lockout Service</a></li>
+          <li><a href="#services">Fuel Delivery</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 Boutyah Technologies, LLC. All rights reserved. Developed by Zannatul. 504 Fair St, Atlanta, GA 30313 · Terms & Conditions · Privacy Policy.</div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta">
+  <a href="#app" class="btn btn-green"><i class="fas fa-download"></i> Get App</a>
+  <a href="#contact" class="btn btn-red"><i class="fas fa-car"></i> Get Help</a>
+</div>
+
+<script>
+// Mobile menu
+const ham=document.getElementById('hamburger'), mm=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>{mm.style.display=mm.style.display==='flex'?'none':'flex';ham.innerHTML=mm.style.display==='flex'?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>';});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.style.display='none';ham.innerHTML='<i class="fas fa-bars"></i>';}));
+
+// Accordion
+document.querySelectorAll('.acc-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    document.querySelectorAll('.acc-item').forEach(i=>{if(i!==item)i.classList.remove('open');});
+    item.classList.toggle('open');
+  });
+});
+
+// Active nav on scroll
+const sections=document.querySelectorAll('section[id]');
+const navA=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id;});
+  navA.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+});
+
+// Contact form validation
+const form=document.getElementById('contactForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  const fields=form.querySelectorAll('input,textarea');
+  fields.forEach(f=>{
+    const wrap=f.closest('.field');
+    let valid=f.value.trim()!=='';
+    if(f.type==='email')valid=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value);
+    if(!valid){wrap.classList.add('err');ok=false;}else{wrap.classList.remove('err');}
+  });
+  if(ok){
+    document.getElementById('formSuccess').style.display='block';
+    form.reset();
+    setTimeout(()=>document.getElementById('formSuccess').style.display='none',5000);
+  }
+});
+form.querySelectorAll('input,textarea').forEach(f=>f.addEventListener('input',()=>f.closest('.field').classList.remove('err')));
+
+function notify(msg){
+  const t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1aa345;color:#fff;padding:12px 24px;border-radius:30px;z-index:9999;box-shadow:0 8px 20px rgba(0,0,0,.2);font-weight:600';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2500);
+}
+</script>
+</body>
+</html>
